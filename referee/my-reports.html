@@ -1,0 +1,1035 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reports | RefConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <h2>Ref<span>Connect</span></h2>
+            <p>Match Management System</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-heading">WORKSPACE</p>
+
+            <a href="../official.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                My Dashboard
+            </a>
+
+            <a href="my-fixtures.html" class="nav-link">
+                <i class="fa-solid fa-calendar-days"></i>
+                My Fixtures
+            </a>
+
+            <a href="my-reports.html" class="nav-link active">
+                <i class="fa-solid fa-file-lines"></i>
+                My Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html" class="nav-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Log Out
+            </a>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div>
+                <h3>My Reports</h3>
+                <p class="topbar-subtitle">Prepare and manage your match reports</p>
+            </div>
+
+            <!-- PROFILE DROPDOWN -->
+            <div class="topbar-right">
+                <div class="profile-dropdown" id="profileDropdown">
+
+                    <button class="profile-button" id="profileButton" type="button">
+                        <img src="../assets/default-avatar.png"
+                             alt="Official Profile"
+                             class="profile-picture"
+                             id="officialAvatar">
+
+                        <div class="profile-text">
+                            <strong id="officialDisplayName">Official Name</strong>
+                            <small>Match Official</small>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="profile-menu" id="profileMenu">
+                        <a href="../official.html#profileSummary">
+                            <i class="fa-solid fa-user"></i>
+                            My Profile
+                        </a>
+
+                        <a href="../index.html" class="profile-logout">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Log Out
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="reports-intro">
+                <div>
+                    <h2>Match Reports</h2>
+                    <p>Create reports for your assigned matches and track their progress.</p>
+                </div>
+            </div>
+
+
+            <!-- REPORT STATUS SUMMARY -->
+            <div class="stats-grid report-stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-file-pen"></i>
+                    </div>
+                    <div>
+                        <p>Drafts</p>
+                        <h2>02</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+                    <div>
+                        <p>Submitted</p>
+                        <h2>03</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fa-solid fa-rotate"></i>
+                    </div>
+                    <div>
+                        <p>Returned</p>
+                        <h2>01</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <p>Approved</p>
+                        <h2>08</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- REPORT FORM -->
+            <div class="section-card report-form-card">
+
+                <div class="section-heading report-form-heading">
+                    <div>
+                        <h3>Prepare Match Report</h3>
+                        <p>Complete all required sections before submitting.</p>
+                    </div>
+
+                    <!-- SMALL SAVE DRAFT BUTTON -->
+                    <button type="button" class="draft-icon-btn"
+                            id="saveDraftBtn" title="Save draft"
+                            aria-label="Save draft">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                    </button>
+                </div>
+
+
+                <form id="matchReportForm">
+
+                    <!-- 1. MATCH INFORMATION -->
+                    <div class="report-section">
+
+                        <div class="report-section-title">
+                            <span class="report-step">1</span>
+                            <div>
+                                <h3>Match Information</h3>
+                                <p>Details of the assigned fixture</p>
+                            </div>
+                        </div>
+
+                        <div class="report-form-grid">
+
+                            <div class="form-group full-width">
+                                <label for="fixtureSelect">Assigned Fixture *</label>
+                                <select id="fixtureSelect" name="fixture" required>
+                                    <option value="">Select your assigned fixture</option>
+                                    <option value="fixture-001">
+                                        Gaborone United vs Township Rollers
+                                    </option>
+                                    <option value="fixture-002">
+                                        Township Rollers vs Orapa United
+                                    </option>
+                                    <option value="fixture-003">
+                                        Jwaneng Galaxy vs Security Systems
+                                    </option>
+                                    <option value="fixture-004">
+                                        Gaborone United vs BDF XI
+                                    </option>
+                                </select>
+                                <small class="field-hint">
+                                    Only fixtures assigned to your account should be available.
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="competition">Competition *</label>
+                                <input type="text" id="competition"
+                                       name="competition" placeholder="e.g. Premier League"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="venue">Venue *</label>
+                                <input type="text" id="venue" name="venue"
+                                       placeholder="Match venue" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="homeTeam">Home Team *</label>
+                                <input type="text" id="homeTeam" name="homeTeam"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="awayTeam">Away Team *</label>
+                                <input type="text" id="awayTeam" name="awayTeam"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="matchDate">Match Date *</label>
+                                <input type="date" id="matchDate" name="matchDate"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="kickoffTime">Scheduled Kick-off *</label>
+                                <input type="time" id="kickoffTime"
+                                       name="kickoffTime" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="actualKickoff">Actual Kick-off</label>
+                                <input type="time" id="actualKickoff"
+                                       name="actualKickoff">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="firstHalfEnd">First Half End</label>
+                                <input type="time" id="firstHalfEnd"
+                                       name="firstHalfEnd">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="secondHalfStart">Second Half Start</label>
+                                <input type="time" id="secondHalfStart"
+                                       name="secondHalfStart">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fullTime">Full-time</label>
+                                <input type="time" id="fullTime" name="fullTime">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="matchDuration">Match Duration (minutes)</label>
+                                <input type="number" id="matchDuration"
+                                       name="matchDuration" min="0"
+                                       placeholder="e.g. 90">
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- 2. MATCH OFFICIALS -->
+                    <div class="report-section">
+
+                        <div class="report-section-title">
+                            <span class="report-step">2</span>
+                            <div>
+                                <h3>Match Officials</h3>
+                                <p>Officials appointed to this fixture</p>
+                            </div>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Official Name</th>
+                                        <th>Appointment Role</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td>Official Name</td>
+                                        <td>Centre Referee</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Assistant Official 1</td>
+                                        <td>Assistant Referee 1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Assistant Official 2</td>
+                                        <td>Assistant Referee 2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fourth Official</td>
+                                        <td>Fourth Official</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Assessor Name</td>
+                                        <td>Match Assessor</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <small class="field-hint">
+                            These appointments will be populated from the administrator's
+                            match assignment records.
+                        </small>
+                    </div>
+
+
+                    <!-- 3. MATCH RESULT -->
+                    <div class="report-section">
+
+                        <div class="report-section-title">
+                            <span class="report-step">3</span>
+                            <div>
+                                <h3>Match Result</h3>
+                                <p>Record the final scores and relevant results</p>
+                            </div>
+                        </div>
+
+                        <div class="scoreboard">
+
+                            <div class="score-team">
+                                <label for="homeScore">Home Team</label>
+                                <input type="number" id="homeScore"
+                                       name="homeScore" min="0" value="0" required>
+                            </div>
+
+                            <div class="score-separator">VS</div>
+
+                            <div class="score-team">
+                                <label for="awayScore">Away Team</label>
+                                <input type="number" id="awayScore"
+                                       name="awayScore" min="0" value="0" required>
+                            </div>
+
+                        </div>
+
+                        <div class="report-form-grid result-details">
+
+                            <div class="form-group">
+                                <label for="homeHalfTime">Home Half-time Score</label>
+                                <input type="number" id="homeHalfTime"
+                                       name="homeHalfTime" min="0" placeholder="0">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="awayHalfTime">Away Half-time Score</label>
+                                <input type="number" id="awayHalfTime"
+                                       name="awayHalfTime" min="0" placeholder="0">
+                            </div>
+
+                        </div>
+
+                        <div class="report-option">
+                            <label class="report-checkbox">
+                                <input type="checkbox" id="extraTimeToggle">
+                                <span>Extra time was played</span>
+                            </label>
+
+                            <div class="report-form-grid optional-result"
+                                 id="extraTimeFields">
+
+                                <div class="form-group">
+                                    <label for="homeExtraTime">Home Extra-time Score</label>
+                                    <input type="number" id="homeExtraTime"
+                                           min="0" placeholder="0">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="awayExtraTime">Away Extra-time Score</label>
+                                    <input type="number" id="awayExtraTime"
+                                           min="0" placeholder="0">
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="report-option">
+                            <label class="report-checkbox">
+                                <input type="checkbox" id="penaltiesToggle">
+                                <span>Match decided by penalties</span>
+                            </label>
+
+                            <div class="report-form-grid optional-result"
+                                 id="penaltyFields">
+
+                                <div class="form-group">
+                                    <label for="homePenalties">Home Penalty Score</label>
+                                    <input type="number" id="homePenalties"
+                                           min="0" placeholder="0">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="awayPenalties">Away Penalty Score</label>
+                                    <input type="number" id="awayPenalties"
+                                           min="0" placeholder="0">
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- 4. MATCH EVENTS -->
+                    <div class="report-section">
+
+                        <div class="report-section-title">
+                            <span class="report-step">4</span>
+                            <div>
+                                <h3>Match Events</h3>
+                                <p>Record goals, cards, substitutions and other events</p>
+                            </div>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table class="event-table">
+                                <thead>
+                                    <tr>
+                                        <th>Minute</th>
+                                        <th>Event Type</th>
+                                        <th>Team</th>
+                                        <th>Player / Details</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="eventsTableBody">
+                                    <tr>
+                                        <td>
+                                            <input type="number" min="1" max="130"
+                                                   placeholder="Minute">
+                                        </td>
+                                        <td>
+                                            <select>
+                                                <option value="">Select event</option>
+                                                <option>Goal</option>
+                                                <option>Own Goal</option>
+                                                <option>Yellow Card</option>
+                                                <option>Red Card</option>
+                                                <option>Substitution</option>
+                                                <option>Injury</option>
+                                                <option>Significant Event</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <select>
+                                                <option value="">Team</option>
+                                                <option>Home</option>
+                                                <option>Away</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <input type="text" placeholder="Player / details">
+                                        </td>
+                                        <td>
+                                            <button type="button" class="remove-event-btn"
+                                                    title="Remove event">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <button type="button" class="add-event-btn" id="addEventBtn">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Match Event
+                        </button>
+
+                    </div>
+
+
+                    <!-- 5. INCIDENTS -->
+                    <div class="report-section">
+
+                        <div class="report-section-title">
+                            <span class="report-step">5</span>
+                            <div>
+                                <h3>Incidents and Additional Information</h3>
+                                <p>Record misconduct, interruptions and other incidents</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="incidentType">Incident Type</label>
+                            <select id="incidentType" name="incidentType">
+                                <option value="">Select incident type</option>
+                                <option>Player Misconduct</option>
+                                <option>Official Misconduct</option>
+                                <option>Crowd Incident</option>
+                                <option>Security Incident</option>
+                                <option>Match Interruption</option>
+                                <option>Match Abandonment</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="report-form-grid">
+                            <div class="form-group">
+                                <label for="incidentMinute">Incident Minute</label>
+                                <input type="number" id="incidentMinute"
+                                       name="incidentMinute" min="1"
+                                       placeholder="e.g. 65">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="incidentLocation">Location / Area</label>
+                                <input type="text" id="incidentLocation"
+                                       name="incidentLocation"
+                                       placeholder="e.g. Technical area">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="incidentDescription">Detailed Description</label>
+                            <textarea id="incidentDescription"
+                                      name="incidentDescription" rows="5"
+                                      placeholder="Describe what happened, who was involved and what action was taken..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="evidenceUpload">Supporting Evidence (Optional)</label>
+                            <input type="file" id="evidenceUpload"
+                                   name="evidenceUpload"
+                                   accept="image/*,.pdf,.doc,.docx"
+                                   multiple>
+                            <small class="field-hint">
+                                You may attach relevant photographs or documents.
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <!-- 6. DECLARATION -->
+                    <div class="report-section">
+
+                        <div class="report-section-title">
+                            <span class="report-step">6</span>
+                            <div>
+                                <h3>Declaration and Submission</h3>
+                                <p>Confirm that the information provided is accurate</p>
+                            </div>
+                        </div>
+
+                        <div class="declaration-box">
+
+                            <label class="report-checkbox declaration-check">
+                                <input type="checkbox" id="accuracyDeclaration"
+                                       name="accuracyDeclaration" required>
+
+                                <span>
+                                    I confirm that the information in this match report
+                                    is accurate and complete to the best of my knowledge.
+                                </span>
+                            </label>
+
+                            <div class="form-group signature-field">
+                                <label for="digitalSignature">Digital Acknowledgement / Full Name *</label>
+                                <input type="text" id="digitalSignature"
+                                       name="digitalSignature"
+                                       placeholder="Enter your full name as acknowledgement"
+                                       required>
+                                <small class="field-hint">
+                                    Your acknowledgement will be recorded with the
+                                    submission timestamp. This is not a cryptographic signature.
+                                </small>
+                            </div>
+
+                            <div class="submission-timestamp">
+                                <i class="fa-regular fa-clock"></i>
+                                <span>Submission timestamp will be recorded when submitted.</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FORM ACTIONS -->
+                    <div class="report-form-actions">
+
+                        <p id="reportMessage" class="report-message"
+                           aria-live="polite"></p>
+
+                        <button type="reset" class="btn-secondary">
+                            Clear Form
+                        </button>
+
+                        <button type="button" class="btn-secondary"
+                                id="reviewReportBtn">
+                            <i class="fa-solid fa-eye"></i>
+                            Review Report
+                        </button>
+
+                        <button type="submit" class="btn-primary">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Submit Report
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- REPORT HISTORY -->
+            <div class="section-card report-history-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>My Report History</h3>
+                        <p>Track your submitted, returned and approved reports</p>
+                    </div>
+                </div>
+
+                <div class="report-history-filters">
+                    <input type="text" id="reportSearch"
+                           placeholder="Search reports by match...">
+
+                    <select id="reportStatusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="Draft">Draft</option>
+                        <option value="Submitted">Submitted</option>
+                        <option value="Under Review">Under Review</option>
+                        <option value="Returned for Correction">Returned</option>
+                        <option value="Resubmitted">Resubmitted</option>
+                        <option value="Approved">Approved</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="report-history-table">
+                        <thead>
+                            <tr>
+                                <th>Match</th>
+                                <th>Report Date</th>
+                                <th>Report Status</th>
+                                <th>Administrator Comments</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportHistoryBody">
+
+                            <tr data-status="Returned for Correction">
+                                <td>
+                                    <strong>Gaborone United vs BDF XI</strong>
+                                    <small class="table-subtext">Premier League</small>
+                                </td>
+                                <td>22 Nov 2026</td>
+                                <td>
+                                    <span class="report-status returned">
+                                        Returned for Correction
+                                    </span>
+                                </td>
+                                <td>
+                                    Please clarify the incident description.
+                                </td>
+                                <td>
+                                    <button type="button" class="history-action"
+                                            data-action="edit">
+                                        Correct
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="Approved">
+                                <td>
+                                    <strong>Orapa United vs Police XI</strong>
+                                    <small class="table-subtext">Premier League</small>
+                                </td>
+                                <td>19 Nov 2026</td>
+                                <td>
+                                    <span class="report-status approved-report">
+                                        Approved
+                                    </span>
+                                </td>
+                                <td>Report approved.</td>
+                                <td>
+                                    <button type="button" class="history-action"
+                                            data-action="view">
+                                        View Report
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="Submitted">
+                                <td>
+                                    <strong>Township Rollers vs BDF XI</strong>
+                                    <small class="table-subtext">Premier League</small>
+                                </td>
+                                <td>16 Nov 2026</td>
+                                <td>
+                                    <span class="report-status submitted">
+                                        Submitted
+                                    </span>
+                                </td>
+                                <td>Awaiting administrator review.</td>
+                                <td>
+                                    <button type="button" class="history-action"
+                                            data-action="view">
+                                        View Report
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="Draft">
+                                <td>
+                                    <strong>Jwaneng Galaxy vs Security Systems</strong>
+                                    <small class="table-subtext">Premier League</small>
+                                </td>
+                                <td>15 Nov 2026</td>
+                                <td>
+                                    <span class="report-status draft">
+                                        Draft
+                                    </span>
+                                </td>
+                                <td>Not yet submitted.</td>
+                                <td>
+                                    <button type="button" class="history-action"
+                                            data-action="edit">
+                                        Continue
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+</div>
+
+
+<!-- REVIEW REPORT MODAL -->
+<div class="report-modal" id="reviewModal">
+    <div class="report-modal-content">
+
+        <div class="report-modal-heading">
+            <div>
+                <h3>Review Your Report</h3>
+                <p>Check your information before submission.</p>
+            </div>
+
+            <button type="button" id="closeReviewModal"
+                    class="modal-close-btn" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="reviewSummary" class="review-summary"></div>
+
+        <div class="report-modal-actions">
+            <button type="button" class="btn-secondary" id="backToReportBtn">
+                Back to Report
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<script src="../js/navbar.js"></script>
+
+<!-- REPORT PAGE INTERACTIONS -->
+<script>
+    // FIXTURE PRESELECTION FROM MY FIXTURES PAGE
+    const fixtureSelect = document.getElementById("fixtureSelect");
+    const fixtureId = new URLSearchParams(window.location.search).get("fixture");
+
+    if (fixtureId) {
+        fixtureSelect.value = fixtureId;
+    }
+
+
+    // SHOW OPTIONAL EXTRA TIME AND PENALTY FIELDS
+    const extraTimeToggle = document.getElementById("extraTimeToggle");
+    const penaltiesToggle = document.getElementById("penaltiesToggle");
+    const extraTimeFields = document.getElementById("extraTimeFields");
+    const penaltyFields = document.getElementById("penaltyFields");
+
+    extraTimeToggle.addEventListener("change", function () {
+        extraTimeFields.classList.toggle("visible", this.checked);
+    });
+
+    penaltiesToggle.addEventListener("change", function () {
+        penaltyFields.classList.toggle("visible", this.checked);
+    });
+
+
+    // ADD MATCH EVENTS
+    const eventsTableBody = document.getElementById("eventsTableBody");
+    const addEventBtn = document.getElementById("addEventBtn");
+
+    function addEventRow() {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>
+                <input type="number" min="1" max="130" placeholder="Minute">
+            </td>
+            <td>
+                <select>
+                    <option value="">Select event</option>
+                    <option>Goal</option>
+                    <option>Own Goal</option>
+                    <option>Yellow Card</option>
+                    <option>Red Card</option>
+                    <option>Substitution</option>
+                    <option>Injury</option>
+                    <option>Significant Event</option>
+                </select>
+            </td>
+            <td>
+                <select>
+                    <option value="">Team</option>
+                    <option>Home</option>
+                    <option>Away</option>
+                </select>
+            </td>
+            <td>
+                <input type="text" placeholder="Player / details">
+            </td>
+            <td>
+                <button type="button" class="remove-event-btn"
+                        title="Remove event">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </td>
+        `;
+
+        eventsTableBody.appendChild(row);
+    }
+
+    addEventBtn.addEventListener("click", addEventRow);
+
+    eventsTableBody.addEventListener("click", function (event) {
+        const removeButton = event.target.closest(".remove-event-btn");
+
+        if (removeButton) {
+            removeButton.closest("tr").remove();
+        }
+    });
+
+
+    // REPORT MESSAGES
+    const reportForm = document.getElementById("matchReportForm");
+    const reportMessage = document.getElementById("reportMessage");
+
+    // SMALL SAVE DRAFT BUTTON
+    document.getElementById("saveDraftBtn").addEventListener("click", function () {
+        reportMessage.textContent =
+            "Draft action is ready. Saving permanently will be enabled when the database is connected.";
+        reportMessage.className = "report-message info";
+    });
+
+
+    // REVIEW REPORT MODAL
+    const reviewModal = document.getElementById("reviewModal");
+    const reviewSummary = document.getElementById("reviewSummary");
+
+    document.getElementById("reviewReportBtn").addEventListener("click", function () {
+
+        const home = document.getElementById("homeTeam").value || "Not entered";
+        const away = document.getElementById("awayTeam").value || "Not entered";
+        const competition = document.getElementById("competition").value || "Not entered";
+        const venue = document.getElementById("venue").value || "Not entered";
+        const date = document.getElementById("matchDate").value || "Not entered";
+        const homeScore = document.getElementById("homeScore").value;
+        const awayScore = document.getElementById("awayScore").value;
+
+        reviewSummary.innerHTML = `
+            <div class="review-summary-item">
+                <span>Competition</span>
+                <strong>${escapeHTML(competition)}</strong>
+            </div>
+            <div class="review-summary-item">
+                <span>Match</span>
+                <strong>${escapeHTML(home)} vs ${escapeHTML(away)}</strong>
+            </div>
+            <div class="review-summary-item">
+                <span>Venue</span>
+                <strong>${escapeHTML(venue)}</strong>
+            </div>
+            <div class="review-summary-item">
+                <span>Date</span>
+                <strong>${escapeHTML(date)}</strong>
+            </div>
+            <div class="review-summary-item">
+                <span>Final Score</span>
+                <strong>${escapeHTML(homeScore)} - ${escapeHTML(awayScore)}</strong>
+            </div>
+        `;
+
+        reviewModal.classList.add("active");
+    });
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function (character) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[character];
+        });
+    }
+
+    document.getElementById("closeReviewModal").addEventListener("click", function () {
+        reviewModal.classList.remove("active");
+    });
+
+    document.getElementById("backToReportBtn").addEventListener("click", function () {
+        reviewModal.classList.remove("active");
+    });
+
+    reviewModal.addEventListener("click", function (event) {
+        if (event.target === reviewModal) {
+            reviewModal.classList.remove("active");
+        }
+    });
+
+
+    // DEMO SUBMISSION VALIDATION
+    reportForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (!reportForm.reportValidity()) {
+            return;
+        }
+
+        const signature = document.getElementById("digitalSignature").value.trim();
+
+        if (!signature) {
+            reportMessage.textContent = "Please enter your digital acknowledgement.";
+            reportMessage.className = "report-message error";
+            return;
+        }
+
+        reportMessage.textContent =
+            "Your report has passed the basic form checks. Actual submission to the administrator queue will be enabled when the database is connected.";
+
+        reportMessage.className = "report-message info";
+    });
+
+
+    // REPORT HISTORY SEARCH AND FILTER
+    const reportSearch = document.getElementById("reportSearch");
+    const reportStatusFilter = document.getElementById("reportStatusFilter");
+    const historyRows = document.querySelectorAll("#reportHistoryBody tr");
+
+    function filterReportHistory() {
+        const search = reportSearch.value.toLowerCase().trim();
+        const status = reportStatusFilter.value;
+
+        historyRows.forEach(row => {
+            const matchesSearch = row.textContent.toLowerCase().includes(search);
+            const matchesStatus = status === "all" || row.dataset.status === status;
+
+            row.style.display = matchesSearch && matchesStatus ? "" : "none";
+        });
+    }
+
+    reportSearch.addEventListener("input", filterReportHistory);
+    reportStatusFilter.addEventListener("change", filterReportHistory);
+
+
+    // APPROVED REPORTS ARE READ-ONLY IN THE REAL SYSTEM.
+    // HISTORY ACTIONS ARE PLACEHOLDERS UNTIL REPORT RECORDS ARE CONNECTED.
+    document.getElementById("reportHistoryBody").addEventListener("click", function (event) {
+        const button = event.target.closest(".history-action");
+
+        if (!button) return;
+
+        const row = button.closest("tr");
+        const status = row.dataset.status;
+
+        if (status === "Approved" && button.dataset.action === "edit") {
+            alert("Approved reports are read-only.");
+            return;
+        }
+
+        reportMessage.textContent =
+            "This report action will be connected to the saved report record.";
+        reportMessage.className = "report-message info";
+
+        document.querySelector(".report-form-card").scrollIntoView({
+            behavior: "smooth"
+        });
+    });
+</script>
+
+</body>
+</html>

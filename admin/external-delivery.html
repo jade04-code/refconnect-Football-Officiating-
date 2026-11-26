@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | RefConnect</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <h2>Ref<span>Connect</span></h2>
+            <p>Match Management System</p>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="../admin.html" class="nav-link">Overview</a>
+            <a href="fixtures.html" class="nav-link">Fixtures Management</a>
+            <a href="referees.html" class="nav-link">Official Management</a>
+            <a href="assignments.html" class="nav-link">Match Assignments</a>
+             <p class="nav-heading">Reports</p>
+            <a href="reports.html" class="nav-link">Match Reports</a>
+            <a href="approved-reports.html" class="nav-link">Approved Reports</a>
+            <a href="external-delivery.html" class="nav-link">External Delivery</a>
+
+            <p class="nav-heading">SYSTEM</p>
+
+            <a href="notifications.html" class="nav-link">Notifications</a>
+            <a href="settings.html" class="nav-link active">Settings</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html" class="nav-link">Log Out</a>
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            
+            <div class="topbar-right">
+
+    <div class="profile-dropdown" id="profileDropdown">
+
+        <button class="profile-button" id="profileButton">
+
+            <img src="../assets/default-avatar.png"
+                 alt="Admin Profile"
+                 class="profile-picture"
+                 id="adminAvatar">
+
+            <div class="profile-text">
+                <strong id="adminDisplayName">Admin Name</strong>
+                <small>Administrator</small>
+            </div>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+        <div class="profile-menu" id="profileMenu">
+
+            <a href="settings.html">
+                <i class="fa-solid fa-user-pen"></i>
+                Edit Profile
+            </a>
+
+            <a href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                Account Settings
+            </a>
+
+            <a href="notifications.html">
+                <i class="fa-solid fa-bell"></i>
+                Notifications
+            </a>
+
+            <a href="../index.html" class="profile-logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Sign Out
+            </a>
+        </div>
+    </div>
+</div>
+</header>
+        <section class="page-content">
+
+            <div class="page-title">
+                <div>
+                    <h1>External Report Delivery</h1>
+                    <p>Monitor the submission of approved reports to external destinations.</p>
+                </div>
+            </div>
+
+
+            <!-- DELIVERY STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Approved Reports</p>
+                    <h2>125</h2>
+                    <span>Eligible for delivery</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Successfully Delivered</p>
+                    <h2>95</h2>
+                    <span>Confirmed submissions</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending Delivery</p>
+                    <h2>12</h2>
+                    <span>Awaiting submission</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Failed Deliveries</p>
+                    <h2>3</h2>
+                    <span>Require attention</span>
+                </div>
+
+            </div>
+
+
+            <!-- DESTINATION INFORMATION -->
+            <div class="section-card delivery-destination">
+
+                <div>
+                    <h2>External System Connection</h2>
+                    <p>
+                        No external API integration has been configured in this frontend demonstration.
+                        Reports can be exported for manual submission.
+                    </p>
+                </div>
+
+                <span class="status pending">Not Connected</span>
+
+            </div>
+
+
+            <!-- DELIVERY TABLE -->
+            <div class="section-card">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Delivery Records</h2>
+                        <p>Monitor the delivery status of approved reports.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="toolbar">
+
+                    <input type="text" id="deliverySearch"
+                           placeholder="Search report or fixture...">
+
+                    <select id="deliveryStatusFilter">
+                        <option value="">All Delivery Statuses</option>
+                        <option value="Successfully Delivered">Successfully Delivered</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Failed">Failed</option>
+                        <option value="Manual Export Required">Manual Export Required</option>
+                        <option value="Not Sent">Not Sent</option>
+                    </select>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table id="deliveryTable">
+
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Fixture</th>
+                                <th>Destination</th>
+                                <th>Last Attempt</th>
+                                <th>Delivery Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>RPT-010</td>
+                                <td>Gaborone United vs Township Rollers</td>
+                                <td>External Football System</td>
+                                <td>28 Nov 2026</td>
+                                <td><span class="status approved">Successfully Delivered</span></td>
+                                <td><button class="table-action delivery-view"
+                                            data-report="RPT-010"
+                                            data-fixture="Gaborone United vs Township Rollers"
+                                            data-destination="External Football System"
+                                            data-attempt="28 Nov 2026"
+                                            data-status="Successfully Delivered"
+                                            data-error="No error recorded.">
+                                    Details
+                                </button></td>
+                            </tr>
+
+                            <tr>
+                                <td>RPT-011</td>
+                                <td>Orapa United vs Jwaneng Galaxy</td>
+                                <td>External Football System</td>
+                                <td>Not attempted</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td><button class="table-action delivery-view"
+                                            data-report="RPT-011"
+                                            data-fixture="Orapa United vs Jwaneng Galaxy"
+                                            data-destination="External Football System"
+                                            data-attempt="Not attempted"
+                                            data-status="Pending"
+                                            data-error="Awaiting delivery configuration.">
+                                    Details
+                                </button></td>
+                            </tr>
+
+                            <tr>
+                                <td>RPT-012</td>
+                                <td>Extension Gunners vs Security Systems</td>
+                                <td>Manual Export</td>
+                                <td>Not attempted</td>
+                                <td><span class="status pending">Manual Export Required</span></td>
+                                <td><button class="table-action delivery-view"
+                                            data-report="RPT-012"
+                                            data-fixture="Extension Gunners vs Security Systems"
+                                            data-destination="Manual Export"
+                                            data-attempt="Not attempted"
+                                            data-status="Manual Export Required"
+                                            data-error="No external API connection is configured.">
+                                    Details
+                                </button></td>
+                            </tr>
+
+                            <tr>
+                                <td>RPT-013</td>
+                                <td>Township Rollers vs Orapa United</td>
+                                <td>External Football System</td>
+                                <td>03 Dec 2026</td>
+                                <td><span class="status pending">Failed</span></td>
+                                <td><button class="table-action delivery-view"
+                                            data-report="RPT-013"
+                                            data-fixture="Township Rollers vs Orapa United"
+                                            data-destination="External Football System"
+                                            data-attempt="03 Dec 2026"
+                                            data-status="Failed"
+                                            data-error="Connection failed. External integration is not configured.">
+                                    Details
+                                </button></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <p id="noDeliveryMessage" class="empty-message" style="display:none;">
+                        No delivery records match your search.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- DELIVERY DETAILS POPUP -->
+<div class="modal-overlay" id="deliveryModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Delivery Details</h2>
+                <p>View the report's external submission information.</p>
+            </div>
+
+            <button class="modal-close" id="closeDeliveryModal" aria-label="Close">
+                &times;
+            </button>
+
+        </div>
+
+
+        <div class="report-information-grid">
+
+            <div>
+                <label>Report ID</label>
+                <strong id="deliveryReportId"></strong>
+            </div>
+
+            <div>
+                <label>Fixture</label>
+                <strong id="deliveryFixture"></strong>
+            </div>
+
+            <div>
+                <label>Destination</label>
+                <strong id="deliveryDestination"></strong>
+            </div>
+
+            <div>
+                <label>Last Attempt</label>
+                <strong id="deliveryAttempt"></strong>
+            </div>
+
+            <div>
+                <label>Delivery Status</label>
+                <strong id="deliveryStatus"></strong>
+            </div>
+
+        </div>
+
+
+        <div class="report-section">
+            <h3>Response / Error Details</h3>
+            <p class="report-description" id="deliveryError"></p>
+        </div>
+
+
+        <div class="form-actions">
+
+            <button class="btn-secondary" id="closeDeliveryButton">
+                Close
+            </button>
+
+            <button class="btn-primary" id="retryDeliveryButton">
+                Retry Delivery
+            </button>
+
+            <button class="btn-secondary" id="exportDeliveryButton">
+                Export PDF
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/navbar.js"></script>
+<script>
+
+    const deliveryModal = document.getElementById("deliveryModal");
+
+    function closeDeliveryModal() {
+        deliveryModal.classList.remove("active");
+    }
+
+
+    // OPEN DETAILS
+    document.querySelectorAll(".delivery-view").forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            document.getElementById("deliveryReportId").textContent = this.dataset.report;
+            document.getElementById("deliveryFixture").textContent = this.dataset.fixture;
+            document.getElementById("deliveryDestination").textContent = this.dataset.destination;
+            document.getElementById("deliveryAttempt").textContent = this.dataset.attempt;
+            document.getElementById("deliveryStatus").textContent = this.dataset.status;
+            document.getElementById("deliveryError").textContent = this.dataset.error;
+
+            deliveryModal.classList.add("active");
+
+        });
+
+    });
+
+
+    // CLOSE POPUP
+    document.getElementById("closeDeliveryModal").addEventListener("click", closeDeliveryModal);
+    document.getElementById("closeDeliveryButton").addEventListener("click", closeDeliveryModal);
+
+
+    deliveryModal.addEventListener("click", function(event) {
+        if (event.target === deliveryModal) {
+            closeDeliveryModal();
+        }
+    });
+
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            closeDeliveryModal();
+        }
+    });
+
+
+    // SEARCH AND FILTER
+    const deliverySearch = document.getElementById("deliverySearch");
+    const deliveryStatusFilter = document.getElementById("deliveryStatusFilter");
+
+    function filterDelivery() {
+
+        const search = deliverySearch.value.toLowerCase();
+        const status = deliveryStatusFilter.value.toLowerCase();
+
+        let count = 0;
+
+        document.querySelectorAll("#deliveryTable tbody tr").forEach(row => {
+
+            const text = row.textContent.toLowerCase();
+            const rowStatus = row.cells[4].textContent.toLowerCase();
+
+            const matches =
+                text.includes(search) &&
+                (!status || rowStatus === status);
+
+            row.style.display = matches ? "" : "none";
+
+            if (matches) count++;
+
+        });
+
+        document.getElementById("noDeliveryMessage").style.display =
+            count === 0 ? "block" : "none";
+
+    }
+
+    deliverySearch.addEventListener("input", filterDelivery);
+    deliveryStatusFilter.addEventListener("change", filterDelivery);
+
+
+    // PLACEHOLDER ACTIONS
+    document.getElementById("retryDeliveryButton").addEventListener("click", function() {
+        alert("External delivery is not connected yet. Retry functionality will be implemented after API integration.");
+    });
+
+    document.getElementById("exportDeliveryButton").addEventListener("click", function() {
+        alert("PDF export will be connected when report generation is implemented.");
+    });
+
+</script>
+
+</body>
+</html>

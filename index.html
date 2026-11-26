@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RefConnect | Login</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Existing stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <!-- LEFT SECTION -->
+        <div class="login-brand-section">
+
+            <div class="login-brand">
+                <div class="login-logo">
+                    <i class="fa-solid fa-whistle"></i>
+                </div>
+
+                <h2>RefConnect</h2>
+            </div>
+
+            <div class="brand-content">
+                <span class="brand-label">FOOTBALL OFFICIATING PLATFORM</span>
+
+                <h1>Connecting the game.<br>
+                    Empowering officials.</h1>
+
+                <p>
+                    A centralised platform for managing football fixtures,
+                    match appointments and official match reports.
+                </p>
+
+                <div class="brand-features">
+
+                    <div>
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Match Management</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-users"></i>
+                        <span>Official Appointments</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-file-circle-check"></i>
+                        <span>Digital Match Reports</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="brand-footer">
+                © 2026 RefConnect. All rights reserved.
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SECTION -->
+        <div class="login-form-section">
+
+            <div class="login-form-wrapper">
+
+                <div class="mobile-login-brand">
+                    <i class="fa-solid fa-whistle"></i>
+                    <span>RefConnect</span>
+                </div>
+
+                <div class="login-heading">
+                    <h1>Welcome back</h1>
+                    <p>Sign in to access your RefConnect account.</p>
+                </div>
+
+<form id="loginForm">
+
+    <div class="login-input-group">
+        <label for="email">Email Address</label>
+
+        <div class="login-input-wrapper">
+            <i class="fa-regular fa-envelope"></i>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email address"
+                required
+            >
+        </div>
+    </div>
+
+    <div class="login-input-group">
+        <div class="password-label">
+            <label for="password">Password</label>
+            <a href="#" id="forgotPassword">Forgot password?</a>
+        </div>
+
+        <div class="login-input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="button" class="password-toggle"
+                id="togglePassword">
+                <i class="fa-regular fa-eye"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="login-options">
+        <label class="remember-option">
+            <input type="checkbox" id="rememberMe">
+            <span>Remember me</span>
+        </label>
+    </div>
+
+    <div id="loginMessage" class="login-message"></div>
+
+    <button type="submit" class="login-submit-btn">
+        Sign In
+        <i class="fa-solid fa-arrow-right"></i>
+    </button>
+
+    <div class="login-divider">
+        <span>OR</span>
+    </div>
+
+    <button type="button" class="google-login-btn" id="googleLogin">
+        <img
+            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+            alt="Google"
+        >
+        Continue with Google
+    </button>
+
+    <div class="create-account">
+        Don't have an account?
+        <a href="#" id="createAccount">Create an account</a>
+    </div>
+
+</form>
+
+
+<!-- DEMO LOGIN DETAILS -->
+<div class="demo-login-box">
+
+    <div class="demo-heading">
+        <i class="fa-solid fa-flask"></i>
+        <strong>Demo Access</strong>
+    </div>
+
+    <p>Use these temporary accounts to explore RefConnect.</p>
+
+    <div class="demo-account">
+        <div>
+            <strong>Administrator</strong>
+            <small>admin@refconnect.demo</small>
+            <small>Password: Admin123</small>
+        </div>
+
+        <button type="button" onclick="fillDemo('admin')">
+            Use
+        </button>
+    </div>
+
+    <div class="demo-account">
+        <div>
+            <strong>Match Official</strong>
+            <small>official@refconnect.demo</small>
+            <small>Password: Official123</small>
+        </div>
+
+        <button type="button" onclick="fillDemo('official')">
+            Use
+        </button>
+    </div>
+
+</div>
+</form>
+
+                <div class="login-bottom">
+                    <p>
+                        Need help accessing your account?
+                        <a href="mailto:support@refconnect.com">
+                            Contact Support
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOGIN JAVASCRIPT -->
+    <script>
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+
+// DEMO ACCOUNTS
+const demoAccounts = {
+    "admin@refconnect.demo": {
+        password: "Admin123",
+        role: "admin",
+        destination: "admin.html"
+    },
+
+    "official@refconnect.demo": {
+        password: "Official123",
+        role: "official",
+        destination: "official.html"
+    }
+};
+
+
+// SHOW / HIDE PASSWORD
+togglePassword.addEventListener("click", function () {
+
+    const isPassword = passwordInput.type === "password";
+
+    passwordInput.type = isPassword ? "text" : "password";
+
+    this.innerHTML = isPassword
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
+
+});
+
+
+// FILL DEMO LOGIN
+function fillDemo(role) {
+
+    const account = role === "admin"
+        ? "admin@refconnect.demo"
+        : "official@refconnect.demo";
+
+    document.getElementById("email").value = account;
+    passwordInput.value = demoAccounts[account].password;
+
+    loginMessage.textContent = "Demo account details filled in.";
+    loginMessage.className = "login-message success";
+}
+
+
+// LOGIN
+loginForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = passwordInput.value;
+
+    const account = demoAccounts[email];
+
+    if (account && account.password === password) {
+
+        loginMessage.textContent = "Demo login successful! Redirecting...";
+        loginMessage.className = "login-message success";
+
+        // Demo only: remember the role for testing.
+        sessionStorage.setItem("demoRole", account.role);
+
+        setTimeout(() => {
+            window.location.href = account.destination;
+        }, 700);
+
+    } else {
+
+        loginMessage.textContent =
+            "Invalid email or password. Please try the demo accounts.";
+
+        loginMessage.className = "login-message error";
+
+    }
+
+});
+
+
+// GOOGLE LOGIN PLACEHOLDER
+document.getElementById("googleLogin").addEventListener("click", function () {
+
+    alert("Google sign-in will be enabled when we connect Supabase Authentication.");
+
+});
+
+
+// CREATE ACCOUNT PLACEHOLDER
+document.getElementById("createAccount").addEventListener("click", function (event) {
+
+    event.preventDefault();
+
+    alert("Official registration will be available here. New accounts will need to be registered and authorised.");
+
+});
+
+
+// FORGOT PASSWORD PLACEHOLDER
+document.getElementById("forgotPassword").addEventListener("click", function (event) {
+
+    event.preventDefault();
+
+    alert("Password recovery will be connected to Supabase.");
+
+});
+</script>
+
+</body>
+</html>
